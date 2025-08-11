@@ -1,35 +1,76 @@
-@import './base.css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-primary: var(--primary);
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+:root {
+  --radius: 12px;
+  --muted-background: oklch(0.1776 0 0 / 14.9%);
+  --primary: oklch(0.5831 0.1538 248.52);
+  --primary-secondary: oklch(0.2601 0.0599 245.92);
+  --secondary: oklch(0.9603 0.0067 295.45);
+  --text-1: oklch(0.2273 0.0038 286.09);
+  --text-2: oklch(0.5709 0.0076 286.16);
+  --icon-4: oklch(0.9028 0.0068 295.44);
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+.bg-primary-secondary {
+  background-color: var(--primary-secondary);
+}
+
+.bg-secondary {
+  background-color: var(--secondary);
+}
+
+.bg-muted-background {
+  background-color: var(--muted-background);
+}
+
+.text-1 {
+  color: var(--text-1)
+}
+
+.text-2 {
+  color: var(--text-2)
+}
+
+.border-icon-4 {
+  border-color: var(--icon-4);
+}
+
+.border-secondary {
+  border-color: var(--secondary);
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  min-height: 100vh;
 }

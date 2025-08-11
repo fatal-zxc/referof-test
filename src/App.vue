@@ -1,47 +1,27 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { ref } from 'vue'
+import { UiButton } from './components/ui'
+import PromocodeForm from './components/features/promocode/promocode-form.vue'
+import { cn } from './lib/utils'
+// import { Toaster } from 'vue-sonner'
+
+const isFormOpen = ref(false)
+
+const openForm = () => {
+  isFormOpen.value = true
+}
+
+const closeForm = () => {
+  isFormOpen.value = false
+}
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
+  <main :class="cn('w-full h-full min-h-screen min-w-screen flex justify-center items-center', {'bg-muted-background': isFormOpen === true})">
+    <UiButton v-if="!isFormOpen" @click="openForm()" variant="primary">Создать промокод</UiButton>
+    <PromocodeForm :is-open="isFormOpen" @close="closeForm()" />
   </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
 </style>
